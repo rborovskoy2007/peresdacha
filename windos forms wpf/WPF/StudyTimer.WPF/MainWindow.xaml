@@ -1,0 +1,36 @@
+<Window x:Class="StudyTimer.WPF.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:StudyTimer.WPF"
+    Title="Учебный таймер — Роман Боровской, РПО 11/25" Width="860" Height="560"
+    Background="#181824" WindowStartupLocation="CenterScreen">
+  <Window.Resources><Style TargetType="TextBlock"><Setter Property="Foreground" Value="White"/><Setter Property="Margin" Value="4"/></Style></Window.Resources>
+  <Grid Margin="16">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="340"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <StackPanel>
+      <local:ProgressRingControl x:Name="Ring" Width="300" Height="300"/>
+      <TextBlock x:Name="StatusText" HorizontalAlignment="Center"/>
+      <WrapPanel HorizontalAlignment="Center">
+        <Button Content="Старт" Click="Start_Click"/><Button Content="Пауза" Click="Pause_Click"/>
+        <Button Content="Сброс" Click="Reset_Click"/><Button Content="Стоп звук" Click="Stop_Click"/>
+      </WrapPanel>
+    </StackPanel>
+    <StackPanel Grid.Column="1" Margin="16,0,0,0">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="Добавить" Click="Add_Click"/>
+        <ComboBox x:Name="CategoryBox" DockPanel.Dock="Right" Width="100" Margin="4" SelectedIndex="0">
+          <ComboBoxItem Content="Учёба"/><ComboBoxItem Content="Работа"/>
+        </ComboBox>
+        <TextBox x:Name="TitleBox" Margin="4"/>
+      </DockPanel>
+      <ListBox x:Name="TaskList" Height="250" Margin="4"/>
+      <WrapPanel><Button Content="Удалить" Click="Delete_Click"/><Button Content="Выбрать WAV" Click="Sound_Click"/></WrapPanel>
+      <WrapPanel>
+        <TextBlock Text="Фокус"/><TextBox x:Name="WorkBox" Width="45"/>
+        <TextBlock Text="Перерыв"/><TextBox x:Name="ShortBox" Width="45"/>
+        <TextBlock Text="Длинный"/><TextBox x:Name="LongBox" Width="45"/>
+        <Button Content="Сохранить" Click="Save_Click"/>
+      </WrapPanel>
+    </StackPanel>
+  </Grid>
+</Window>
